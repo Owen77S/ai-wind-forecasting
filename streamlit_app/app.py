@@ -99,41 +99,41 @@ col1, col2, col3 = st.columns(3)
 with col1:
     st.markdown("""
     <div class="info-box">
-        <h3>objectif</h3>
-        <p>prédire la puissance électrique produite par une éolienne en fonction de la vitesse du vent</p>
+        <h3>Objectif</h3>
+        <p>Prédire la puissance électrique produite par une éolienne en fonction de la vitesse du vent</p>
     </div>
     """, unsafe_allow_html=True)
 
 with col2:
     st.markdown("""
     <div class="info-box">
-        <h3>technologie</h3>
-        <p>deep neural network développé from scratch avec NumPy</p>
+        <h3>Technologie</h3>
+        <p>Deep neural network développé from scratch avec NumPy</p>
     </div>
     """, unsafe_allow_html=True)
 
 with col3:
     st.markdown("""
     <div class="info-box">
-        <h3>données</h3>
-        <p>plus de 87 000 heures de données météorologiques</p>
+        <h3>Données</h3>
+        <p>Plus de 87 000 heures de données météorologiques</p>
     </div>
     """, unsafe_allow_html=True)
 
 # Navigation
 st.markdown("---")
-st.markdown("### navigation")
+st.markdown("### Navigation")
 
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    st.page_link("pages/1_Accueil.py", label="accueil", use_container_width=True)
+    st.page_link("pages/1_Accueil.py", label="Accueil", use_container_width=True)
 
 with col2:
-    st.page_link("pages/2_Methodologie.py", label="méthodologie", use_container_width=True)
+    st.page_link("pages/2_Methodologie.py", label="Méthodologie", use_container_width=True)
 
 with col3:
-    st.page_link("pages/3_Resultats.py", label="résultats", use_container_width=True)
+    st.page_link("pages/3_Resultats.py", label="Résultats", use_container_width=True)
 
 # Footer
 st.markdown("---")
