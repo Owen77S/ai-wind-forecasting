@@ -664,13 +664,13 @@ with st.expander("interprétation des métriques", expanded=True):
 st.markdown("---")
 
 # Résumé global
-st.header("résumé des performances")
+st.header("Résumé des performances")
 
 col1, col2 = st.columns([3, 2])
 
 with col1:
     st.markdown(f"""
-    ### points forts
+    ### Points forts
 
     - **excellente précision globale** : R² = {r2_mg2_global:.4f}, RMSE = {rmse_mg2_global:.2f} m/s (avec mg_2)
     - **convergence rapide** : le modèle apprend efficacement en 1000 itérations
@@ -678,7 +678,7 @@ with col1:
     - **performance stable** : bon comportement sur toutes les plages de vitesse
     - **lissage efficace** : mg_2(t) réduit le bruit sans perdre les tendances
 
-    ### axes d'amélioration
+    ### Axes d'amélioration
 
     - améliorer la précision pour les vitesses extrêmes (< 3 m/s et > 15 m/s)
     - intégrer plus de features météorologiques (pression, humidité)
@@ -688,7 +688,7 @@ with col1:
 
 with col2:
     st.markdown("""
-    ### cas d'usage
+    ### Cas d'usage
 
     Ce modèle peut être utilisé pour :
 

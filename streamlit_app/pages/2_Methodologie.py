@@ -153,6 +153,7 @@ with col3:
 
 st.markdown("#### Variables utilisées")
 
+
 features_df = {
     "feature": [
         "year",
@@ -171,6 +172,77 @@ features_df = {
 st.dataframe(pd.DataFrame(features_df), use_container_width=True, hide_index=True)
 
 st.info("**Note** : Les vitesses de vent aux heures précédentes sont particulièrement importantes car elles capturent la tendance temporelle.")
+
+# Chargement des données réelles
+st.markdown("#### Matrices de corrélation")
+
+st.markdown("""
+Les matrices de corrélation permettent de visualiser les relations entre les différentes variables.
+Une corrélation proche de 1 indique une forte relation positive, proche de -1 une forte relation négative.
+""")
+
+try:
+    # Chemins des fichiers
+    train_data_path = Path(__file__).parent.parent / "data" / "train_data.xlsx"
+    test_data_path = Path(__file__).parent.parent.parent / "ai-wind" / "test_data.xlsx"
+
+    # Chargement des données
+    train_data = pd.read_excel(train_data_path)
+    test_data = pd.read_excel(test_data_path)
+
+    # Affichage des matrices de corrélation
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("##### Données d'entraînement")
+        train_corr = train_data.corr()
+
+        import plotly.express as px
+        fig_train = px.imshow(
+            train_corr,
+            text_auto='.2f',
+            aspect="auto",
+            color_continuous_scale='RdBu_r',
+            zmin=-1,
+            zmax=1,
+            title="Matrice de corrélation - Train"
+        )
+        fig_train.update_layout(height=500)
+        st.plotly_chart(fig_train, use_container_width=True)
+
+        st.caption(f"Dimensions : {train_data.shape[0]} lignes × {train_data.shape[1]} colonnes")
+
+    with col2:
+        st.markdown("##### Données de test")
+        test_corr = test_data.corr()
+
+        fig_test = px.imshow(
+            test_corr,
+            text_auto='.2f',
+            aspect="auto",
+            color_continuous_scale='RdBu_r',
+            zmin=-1,
+            zmax=1,
+            title="Matrice de corrélation - Test"
+        )
+        fig_test.update_layout(height=500)
+        st.plotly_chart(fig_test, use_container_width=True)
+
+        st.caption(f"Dimensions : {test_data.shape[0]} lignes × {test_data.shape[1]} colonnes")
+
+    # Affichage des statistiques descriptives
+    with st.expander("Statistiques descriptives des données", expanded=False):
+        tab1, tab2 = st.tabs(["Données d'entraînement", "Données de test"])
+
+        with tab1:
+            st.dataframe(train_data.describe(), use_container_width=True)
+
+        with tab2:
+            st.dataframe(test_data.describe(), use_container_width=True)
+
+except Exception as e:
+    st.error(f"Erreur lors du chargement des données : {e}")
+    st.info("Vérifiez que les fichiers train_data.xlsx et test_data.xlsx sont présents dans les répertoires appropriés.")
 
 st.markdown("#### Prétraitement des données")
 

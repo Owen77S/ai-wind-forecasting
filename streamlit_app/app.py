@@ -87,11 +87,13 @@ st.markdown('<h1 class="main-title">Prédiction de puissance éolienne par deep 
 st.markdown("""
 <div style="text-align: center; margin: 2rem 0;">
     <p style="font-size: 1.2em; color: #555;">
-        Bienvenue dans cette application interactive de prédiction de puissance éolienne
+        Application interactive de prédiction de puissance éolienne
         utilisant un réseau de neurones profond développé from scratch.
     </p>
 </div>
 """, unsafe_allow_html=True)
+
+
 
 # Section principale
 col1, col2, col3 = st.columns(3)
